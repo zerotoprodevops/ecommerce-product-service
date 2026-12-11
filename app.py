@@ -6,10 +6,11 @@ import time
 app = Flask(__name__)
 
 # Connect to PostgreSQL using the K8 Service name
-DB_HOST = os.getenv('DB_HOST', 'product-db-service')
-DB_NAME = os.getenv('DB_NAME', 'shop')
-DB_USER = os.getenv('DB_USER', 'postgres')
-DB_PASS = os.getenv('DB_PASS', 'postgres')
+DB_HOST = os.environ["DB_HOST"]
+DB_NAME = os.environ["DB_NAME"]
+DB_PORT = os.environ.get("DB_PORT", "5432")
+DB_USER = os.environ["DB_USER"]
+DB_PASS = os.environ["DB_PASS"]
 
 def get_db_connection():
     # Retry logic for when the DB is still starting up
@@ -17,6 +18,7 @@ def get_db_connection():
         try:
             conn = psycopg2.connect(
                 host=DB_HOST,
+                port=DB_PORT,
                 database=DB_NAME,
                 user=DB_USER,
                 password=DB_PASS
