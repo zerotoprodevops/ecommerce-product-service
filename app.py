@@ -1,9 +1,11 @@
 from flask import Flask, jsonify
+from flask_cors import CORS
 import psycopg2
 import os
 import time
 
 app = Flask(__name__)
+CORS(app)
 
 # Connect to PostgreSQL using the K8 Service name
 DB_HOST = os.environ["DB_HOST"]
